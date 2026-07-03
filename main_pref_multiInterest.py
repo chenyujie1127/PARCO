@@ -627,7 +627,7 @@ if __name__ == "__main__":
             f"R2: {train_loss_detail['loss_reagent2']:.3f}"
         )
 
-        val_loss, val_acc = validate(model, test_loader, args.device, reg=reg, pretrain_embed=user_embedding_tensor)
+        val_loss, val_acc = validate(model, eval_loader, args.device, reg=reg, pretrain_embed=user_embedding_tensor)
         logging.info(f"Epoch {epoch + 1}/{args.epochs}, Val Loss: {val_loss:.4f}, Val Top-1 Acc: {val_acc:.4f}")
 
         scheduler.step(val_acc)
